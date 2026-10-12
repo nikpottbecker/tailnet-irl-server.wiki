@@ -70,7 +70,7 @@ Use this endpoint for service health checks. An idle but healthy stream server r
 ```json
 {
   "name": "Tailnet IRL Server",
-  "version": "1.6.0"
+  "version": "1.7.0"
 }
 ```
 

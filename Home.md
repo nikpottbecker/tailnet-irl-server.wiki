@@ -23,7 +23,7 @@ Tailnet IRL Server installs [MediaMTX](https://github.com/bluenviron/mediamtx) a
 | Operate an installed server | [Management CLI](Management-CLI) |
 | Diagnose a problem | [Troubleshooting](Troubleshooting) |
 
-## What version 1.6 provides
+## What version 1.7 provides
 
 - Authenticated SRT contribution from Moblin
 - Authenticated SRT and RTSP output for OBS, VLC and FFmpeg
@@ -35,6 +35,7 @@ Tailnet IRL Server installs [MediaMTX](https://github.com/bluenviron/mediamtx) a
 - Optional fMP4 or MPEG-TS server-side recording
 - Disk-space and aggregate recording-size warnings
 - One management command for status, restart, update checks and recording controls
+- Non-destructive `doctor` preflight for Tailnet, service, binding, credential and storage readiness
 - Separate automatically generated publisher and reader credentials
 
 ## Deliberate boundaries
@@ -50,7 +51,7 @@ Tailnet IRL Server installs [MediaMTX](https://github.com/bluenviron/mediamtx) a
 
 1. The server and clients appear in Tailscale.
 2. The private dashboard opens at `http://100.x.y.z:8090` from an authorized Tailnet device.
-3. `irl-serverctl status` reports both services as active.
+3. `irl-serverctl doctor` ends with **BEREIT** or **BEREIT MIT WARNUNG**.
 4. Starting Moblin changes the dashboard badge to **LIVE**.
 5. OBS receives H.264 video and AAC audio from the SRT reader URL.
 

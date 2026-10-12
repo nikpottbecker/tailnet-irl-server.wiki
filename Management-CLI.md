@@ -22,6 +22,7 @@ irl-serverctl help
 | Command | Purpose | Changes state? |
 |---|---|---|
 | `status` | Show version, Tailscale IP, services, stream, history and storage | No |
+| `doctor` | Run the complete production-readiness preflight | No |
 | `version` | Print installed version | No |
 | `check-update` | Compare installed version with the latest GitHub release | No |
 | `restart` | Restart MediaMTX and dashboard | Yes; interrupts an active stream |
@@ -30,9 +31,10 @@ irl-serverctl help
 | `recording enable` | Enable recording and restart services | Yes |
 | `recording disable` | Disable recording and restart services | Yes |
 
-On Linux, all `recording` subcommands require root because recording configuration and state are deliberately not readable by ordinary users. Restart also requires root:
+On Linux, `doctor`, all `recording` subcommands and restart require root because configuration and state are deliberately not readable by ordinary users:
 
 ```bash
+sudo irl-serverctl doctor
 sudo irl-serverctl restart
 sudo irl-serverctl recording status
 sudo irl-serverctl recording list
@@ -43,7 +45,7 @@ sudo irl-serverctl recording disable
 ## Example status
 
 ```text
-Version: 1.6.0
+Version: 1.7.0
 Tailscale: 100.x.y.z
 MediaMTX: aktiv
 Dashboard: aktiv
@@ -56,6 +58,38 @@ Aufnahmen: 8 Dateien · 12.35 GiB
 ```
 
 Status does not print credentials or full stream URLs.
+
+## Production preflight
+
+Run `doctor` before every production:
+
+```bash
+# macOS
+"$HOME/Library/Application Support/IRL Server/app/irl-serverctl" doctor
+
+# Linux
+sudo irl-serverctl doctor
+```
+
+The preflight verifies:
+
+- the active address is inside Tailscale's `100.64.0.0/10` range;
+- the installed version file is valid;
+- separate publisher and reader credentials exist with protected file permissions;
+- the MediaMTX and dashboard services are active;
+- RTSP, RTMP, HLS, WebRTC and SRT are bound to the current Tailscale address, never a wildcard address;
+- the dashboard and localhost-only MediaMTX API are healthy; and
+- the recording volume has enough free capacity.
+
+Possible final results:
+
+| Result | Exit status | Meaning |
+|---|---:|---|
+| `BEREIT` | `0` | All required checks pass |
+| `BEREIT MIT WARNUNG` | `0` | Required checks pass, but storage is getting low |
+| `NICHT BEREIT` | non-zero | At least one required check failed |
+
+The command is read-only and never prints credentials or complete stream URLs. Its exit status makes it suitable for a local monitoring check or a pre-production script.
 
 ## Update check
 
@@ -71,6 +105,7 @@ Safe read-only commands:
 
 ```bash
 irl-serverctl status
+irl-serverctl doctor
 irl-serverctl version
 sudo irl-serverctl recording status  # Linux
 ```

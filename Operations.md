@@ -2,25 +2,27 @@
 
 ## Before a production
 
-1. Confirm Tailscale on server, iPhone and receiver.
-2. Check server status and storage.
+1. Run the production preflight and resolve every failure.
+2. Confirm Tailscale on the iPhone and receiver.
 3. Confirm recording mode and retention.
 4. Send a short Moblin test.
 5. Verify video and audio in OBS.
 6. Stop the test and confirm the connection-history entry.
 7. If recording is enabled, play a completed segment.
 
-macOS status:
+macOS preflight:
 
 ```bash
-"$HOME/Library/Application Support/IRL Server/app/irl-serverctl" status
+"$HOME/Library/Application Support/IRL Server/app/irl-serverctl" doctor
 ```
 
-Linux status:
+Linux preflight:
 
 ```bash
-irl-serverctl status
+sudo irl-serverctl doctor
 ```
+
+Continue only when the final line is `BEREIT` or `BEREIT MIT WARNUNG`. A warning means disk capacity is already low and should be reviewed before a long recording.
 
 ## Safe while live
 
