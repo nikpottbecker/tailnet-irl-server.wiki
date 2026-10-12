@@ -45,11 +45,12 @@ sudo irl-serverctl recording disable
 ## Example status
 
 ```text
-Version: 1.7.0
+Version: 1.8.0
 Tailscale: 100.x.y.z
 MediaMTX: aktiv
 Dashboard: aktiv
 Stream: wartet auf Stream
+Signal: kein Feed · 0.00 Mbit/s
 Zuschauer: 0
 Stream-Enden (24 h): 0
 Zuletzt live: –
@@ -79,7 +80,8 @@ The preflight verifies:
 - the MediaMTX and dashboard services are active;
 - RTSP, RTMP, HLS, WebRTC and SRT are bound to the current Tailscale address, never a wildcard address;
 - the dashboard and localhost-only MediaMTX API are healthy; and
-- the recording volume has enough free capacity.
+- the recording volume has enough free capacity; and
+- an active MediaMTX path is still receiving media bytes instead of being stalled.
 
 Possible final results:
 

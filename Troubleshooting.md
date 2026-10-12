@@ -79,6 +79,19 @@ The server is not receiving a ready publisher:
 - Look for authentication errors in MediaMTX logs.
 - Copy/import again after any credential rotation.
 
+## Dashboard says STREAM HÄNGT
+
+MediaMTX still has a publisher on the `live` path, but the inbound byte counter has not advanced for at least eight seconds.
+
+- Keep the dashboard open for another sample; the state clears automatically when bytes resume.
+- Check Moblin's connection and current upload bitrate.
+- Move to a stronger network or reduce resolution/bitrate before reconnecting.
+- Increase SRT latency when the uplink has heavy jitter.
+- Check MediaMTX logs for an interrupted or replaced publisher.
+- If the state persists after Moblin has stopped, restart the media service outside an active production.
+
+`irl-serverctl doctor` exits non-zero while an active feed is stalled, so the condition can also be detected by a local monitor.
+
 ## Authentication rejected
 
 Do not manually repair the password inside a URL. Copy/import fresh URLs from the dashboard. Old URLs stop working after rotation.

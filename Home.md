@@ -23,7 +23,7 @@ Tailnet IRL Server installs [MediaMTX](https://github.com/bluenviron/mediamtx) a
 | Operate an installed server | [Management CLI](Management-CLI) |
 | Diagnose a problem | [Troubleshooting](Troubleshooting) |
 
-## What version 1.7 provides
+## What version 1.8 provides
 
 - Authenticated SRT contribution from Moblin
 - Authenticated SRT and RTSP output for OBS, VLC and FFmpeg
@@ -31,6 +31,7 @@ Tailnet IRL Server installs [MediaMTX](https://github.com/bluenviron/mediamtx) a
 - Native launchd services on macOS and systemd services on Linux
 - Mobile dashboard with one-tap Moblin configuration and copyable receiver URLs
 - Live bitrate, uptime, reader, track and traffic telemetry
+- Server-side signal monitoring with automatic stalled-feed detection and recovery
 - Persistent 30-day connection history with completed stream durations
 - Optional fMP4 or MPEG-TS server-side recording
 - Disk-space and aggregate recording-size warnings

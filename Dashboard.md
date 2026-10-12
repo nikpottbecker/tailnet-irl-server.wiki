@@ -13,6 +13,7 @@ It is intentionally plain HTTP inside the encrypted Tailnet. Do not expose it th
 | Badge | Meaning | Action |
 |---|---|---|
 | **LIVE** | MediaMTX is receiving the `live` path | Normal streaming state |
+| **STREAM HÄNGT** | The publisher path is ready, but no new media bytes arrived for at least eight seconds | Check Moblin connectivity and uplink stability |
 | **WARTET AUF HANDY** | Services are healthy; no publisher is active | Start Moblin when ready |
 | **SERVER NICHT ERREICHBAR** | The dashboard cannot read the local MediaMTX API | Check services and logs |
 
@@ -32,6 +33,7 @@ The page refreshes `/api/status` every two seconds without reloading. It shows:
 
 - Media-server availability
 - Feed state
+- Shared signal state (`STARTET`, `EMPFÄNGT DATEN` or `KEINE DATEN`)
 - Recording configuration state
 - Approximate current inbound bitrate
 - Current live duration
@@ -39,7 +41,9 @@ The page refreshes `/api/status` every two seconds without reloading. It shows:
 - Inbound and outbound byte totals
 - Detected media tracks
 
-Bitrate is calculated in the browser from the change in inbound bytes between samples. A page refresh resets this short-term calculation.
+Bitrate and stall detection are calculated once on the server from MediaMTX inbound-byte samples taken every two seconds. Dashboard, API and CLI therefore report the same signal state, even when no browser is open. When bytes resume after a stall, the state automatically returns to `EMPFÄNGT DATEN`; no service restart is required.
+
+The eight-second threshold is long enough to avoid treating a single delayed sample as a failure.
 
 ## Connection history
 

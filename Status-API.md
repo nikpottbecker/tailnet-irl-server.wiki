@@ -25,6 +25,11 @@ Example shape:
   "bytes_sent": 0,
   "ready_since": null,
   "tracks": [],
+  "stream_health": {
+    "state": "idle",
+    "bitrate_bps": 0,
+    "stalled_seconds": 0
+  },
   "history": {
     "disconnects_24h": 0,
     "last_live_at": null,
@@ -50,6 +55,10 @@ Notes:
 - `ready` means the `live` path currently has a publisher.
 - `bytes` and `bytes_sent` are cumulative MediaMTX path counters.
 - `ready_since` is an ISO-8601 timestamp when available.
+- `stream_health.state` is `offline`, `idle`, `starting`, `receiving` or `stalled`.
+- `bitrate_bps` is calculated on the server from consecutive MediaMTX inbound-byte samples.
+- `stalled` means MediaMTX still reports a ready publisher but the inbound counter has not advanced for at least eight seconds.
+- `stalled_seconds` remains `0` outside the stalled state and increases until media resumes.
 - `events` contains at most the ten most recent retained events.
 - A `stream_stopped` event can include `duration_seconds`.
 - Storage data contains aggregates only; no recording names or paths are exposed.
@@ -70,7 +79,7 @@ Use this endpoint for service health checks. An idle but healthy stream server r
 ```json
 {
   "name": "Tailnet IRL Server",
-  "version": "1.7.0"
+  "version": "1.8.0"
 }
 ```
 
